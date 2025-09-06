@@ -1,13 +1,10 @@
 import { useState } from "react";
 import { useTheme } from "../contexts/ThemeContext";
-import { ProviderSettingsGrid } from "@/components/ProviderSettings";
 import ConfirmationDialog from "@/components/ConfirmationDialog";
 import { IpcClient } from "@/ipc/ipc_client";
 import { showSuccess, showError } from "@/lib/toast";
 import { AutoApproveSwitch } from "@/components/AutoApproveSwitch";
 import { TelemetrySwitch } from "@/components/TelemetrySwitch";
-import { MaxChatTurnsSelector } from "@/components/MaxChatTurnsSelector";
-import { ThinkingBudgetSelector } from "@/components/ThinkingBudgetSelector";
 import { useSettings } from "@/hooks/useSettings";
 import { useAppVersion } from "@/hooks/useAppVersion";
 import { Button } from "@/components/ui/button";
@@ -69,14 +66,6 @@ export default function SettingsPage() {
         <div className="space-y-6">
           <GeneralSettings appVersion={appVersion} />
           <WorkflowSettings />
-          <AISettings />
-
-          <div
-            id="provider-settings"
-            className="bg-white dark:bg-gray-800 rounded-xl shadow-sm"
-          >
-            <ProviderSettingsGrid />
-          </div>
 
           <div className="space-y-6">
             <div
@@ -288,26 +277,6 @@ export function WorkflowSettings() {
         <div className="text-sm text-gray-500 dark:text-gray-400">
           This will automatically fix TypeScript errors.
         </div>
-      </div>
-    </div>
-  );
-}
-export function AISettings() {
-  return (
-    <div
-      id="ai-settings"
-      className="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6"
-    >
-      <h2 className="text-lg font-medium text-gray-900 dark:text-white mb-4">
-        AI Settings
-      </h2>
-
-      <div className="mt-4">
-        <ThinkingBudgetSelector />
-      </div>
-
-      <div className="mt-4">
-        <MaxChatTurnsSelector />
       </div>
     </div>
   );

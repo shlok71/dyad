@@ -26,26 +26,12 @@ export type ChatSummary = z.infer<typeof ChatSummarySchema>;
  */
 export const ChatSummariesSchema = z.array(ChatSummarySchema);
 
-const providers = [
-  "openai",
-  "anthropic",
-  "google",
-  "auto",
-  "openrouter",
-  "ollama",
-  "lmstudio",
-] as const;
-
-export const cloudProviders = providers.filter(
-  (provider) => provider !== "ollama" && provider !== "lmstudio",
-);
-
 /**
  * Zod schema for large language model configuration
  */
 export const LargeLanguageModelSchema = z.object({
   name: z.string(),
-  provider: z.string(),
+  provider: z.literal("puter"),
   customModelId: z.number().optional(),
 });
 
@@ -53,18 +39,6 @@ export const LargeLanguageModelSchema = z.object({
  * Type derived from the LargeLanguageModelSchema
  */
 export type LargeLanguageModel = z.infer<typeof LargeLanguageModelSchema>;
-
-/**
- * Zod schema for provider settings
- */
-export const ProviderSettingSchema = z.object({
-  apiKey: SecretSchema.optional(),
-});
-
-/**
- * Type derived from the ProviderSettingSchema
- */
-export type ProviderSetting = z.infer<typeof ProviderSettingSchema>;
 
 export const RuntimeModeSchema = z.enum(["web-sandbox", "local-node", "unset"]);
 export type RuntimeMode = z.infer<typeof RuntimeModeSchema>;
@@ -143,7 +117,6 @@ export type ReleaseChannel = z.infer<typeof ReleaseChannelSchema>;
  */
 export const UserSettingsSchema = z.object({
   selectedModel: LargeLanguageModelSchema,
-  providerSettings: z.record(z.string(), ProviderSettingSchema),
   githubUser: GithubUserSchema.optional(),
   githubAccessToken: SecretSchema.optional(),
   vercelAccessToken: SecretSchema.optional(),
@@ -187,14 +160,6 @@ export const UserSettingsSchema = z.object({
  * Type derived from the UserSettingsSchema
  */
 export type UserSettings = z.infer<typeof UserSettingsSchema>;
-
-export function isDyadProEnabled(settings: UserSettings): boolean {
-  return settings.enableDyadPro === true && hasDyadProKey(settings);
-}
-
-export function hasDyadProKey(settings: UserSettings): boolean {
-  return !!settings.providerSettings?.auto?.apiKey?.value;
-}
 
 // Define interfaces for the props
 export interface SecurityRisk {
